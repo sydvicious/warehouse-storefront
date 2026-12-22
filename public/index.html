@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<!-- Copyright ©2026 Syd Polk. All rights reserved. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>warehouse</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --card: #fffdf8;
+      --ink: #26221c;
+      --muted: #6f675b;
+      --line: #dcd5c7;
+      --accent: #b4571b;
+      --accent-ink: #ffffff;
+      --code-bg: #ece7dc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #191713;
+        --card: #23201b;
+        --ink: #ece6da;
+        --muted: #a39a8b;
+        --line: #3a352d;
+        --accent: #e58a4a;
+        --accent-ink: #1b140d;
+        --code-bg: #2e2a23;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    main {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 3rem;
+    }
+
+    header { margin-bottom: 2.5rem; }
+
+    h1 {
+      margin: 0;
+      font: 600 2.6rem/1.1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      letter-spacing: -0.02em;
+    }
+    h1::before { content: "▦ "; color: var(--accent); }
+
+    header p { margin: 0.6rem 0 0; color: var(--muted); }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+      gap: 1.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .service {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1.4rem 1.5rem 1.5rem;
+    }
+
+    .service h2 { margin: 0 0 0.35rem; font-size: 1.25rem; }
+    .service p { margin: 0 0 1.2rem; color: var(--muted); }
+
+    .open {
+      align-self: flex-start;
+      padding: 0.5rem 1rem;
+      border-radius: 7px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .open:hover { filter: brightness(1.08); }
+    .open:focus-visible, code:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .also {
+      margin: 1.1rem 0 0;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .also dt { font-weight: 600; }
+    .also dd { margin: 0.2rem 0 0; }
+
+    code {
+      display: inline-block;
+      padding: 0.1rem 0.4rem;
+      border-radius: 5px;
+      background: var(--code-bg);
+      color: var(--ink);
+      font: 0.85rem ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      overflow-wrap: anywhere;
+    }
+
+    footer { margin-top: 2.5rem; font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>warehouse</h1>
+      <p>What this box is serving.</p>
+    </header>
+
+    <!--
+      To add a service, copy an <li>. Write each address with the host "warehouse";
+      the script at the bottom swaps in whatever name this page was reached by,
+      so the links also work by Tailscale name or by IP address.
+    -->
+    <ul class="services">
+      <li class="service">
+        <h2>Syd's Stock Tracker</h2>
+        <p>RSU grants, vesting schedules and the daily price history.</p>
+        <a class="open" data-service href="http://warehouse:3000/">Open the tracker</a>
+      </li>
+
+      <li class="service">
+        <h2>Retrosheet</h2>
+        <p>Baseball play-by-play history, queried with GraphQL.</p>
+        <a class="open" data-service href="http://warehouse:5050/">Open GraphiQL</a>
+        <dl class="also">
+          <dt>MCP server, for an MCP client and not a browser</dt>
+          <dd><code data-service>http://warehouse:5051/mcp</code></dd>
+        </dl>
+      </li>
+    </ul>
+
+    <footer>Each service listens on its own port of this host.</footer>
+  </main>
+
+  <script>
+    // Point every service address at the host this page was loaded from.
+    (function () {
+      var host = location.hostname;
+      if (!/^https?:$/.test(location.protocol) || !host) return;
+
+      function onThisHost(address) {
+        var url = new URL(address);
+        url.hostname = host;
+        return url.href;
+      }
+
+      document.querySelectorAll("[data-service]").forEach(function (el) {
+        if (el.href) el.href = onThisHost(el.href);
+        else el.textContent = onThisHost(el.textContent);
+      });
+    })();
+  </script>
+</body>
+</html>

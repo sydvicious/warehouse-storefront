@@ -1,0 +1,21 @@
+# Copyright ©2026 Syd Polk. All rights reserved.
+
+# The warehouse storefront under Docker.
+#
+#   docker compose up -d --build     build and start (or update) it
+#   docker compose logs -f           watch it
+#   docker compose down              stop it
+#
+# The page is copied into the image, so an edit shows up only after a rebuild.
+#
+# Settings, from the environment or a .env file beside this one:
+#   STOREFRONT_BIND   host address the page is published on   (0.0.0.0)
+#   STOREFRONT_PORT   host port                               (80)
+
+services:
+  web:
+    build: .
+    image: warehouse-storefront
+    restart: unless-stopped
+    ports:
+      - "${STOREFRONT_BIND:-0.0.0.0}:${STOREFRONT_PORT:-80}:80"

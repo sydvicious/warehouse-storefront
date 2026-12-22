@@ -1,0 +1,5 @@
+# Copyright ©2026 Syd Polk. All rights reserved.
+
+# Only public goes into the image.
+*
+!public
