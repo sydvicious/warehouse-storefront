@@ -14,7 +14,7 @@
 # After pulling a new version: docker compose up -d --build, in the checkout.
 #
 # If STOREFRONT_BIND is set to the Tailscale address, this unit also has to wait
-# for Tailscale at boot; syds-stock-tracker's unit shows how.
+# for Tailscale at boot; compensation's unit shows how.
 
 [Unit]
 Description=Warehouse storefront (Docker Compose)
